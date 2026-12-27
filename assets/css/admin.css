@@ -1615,3 +1615,38 @@ html[data-theme="dark"] .upload-dropzone span,
 html[data-theme="dark"] .upload-dropzone small {
     color: #98a8c1;
 }
+
+/* ===== Moderní motiv (stejný jako veřejný web) ===== */
+body { font-family: "Source Sans 3", "Segoe UI", sans-serif; }
+h1, h2, h3, .admin-logo { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+html:not([data-theme="dark"]) body { background: #f6f8f5; }
+.admin-layout { grid-template-columns: 270px minmax(0, 1fr); }
+.admin-sidebar, html[data-theme="dark"] .admin-sidebar { background: #12361f; color: #eef5ee; border-right: 0; }
+.admin-sidebar .admin-logo, .admin-sidebar .admin-nav a, .admin-sidebar .admin-nav-group, .admin-sidebar .admin-user, .admin-sidebar .admin-user span, .admin-sidebar .admin-logout { color: #eef5ee; }
+.admin-sidebar .admin-nav a { border-radius: 999px; background: transparent; box-shadow: none; }
+.admin-sidebar .admin-nav a:hover { background: rgba(255,255,255,.1); }
+.admin-sidebar .admin-nav a.active { background: #fff; color: #12361f; }
+.admin-sidebar .admin-nav-icon { color: inherit; background: transparent; }
+.admin-sidebar .admin-user { background: rgba(255,255,255,.08); }
+.admin-panel, .admin-stat-card, .content-card, .admin-editor, .auth-card { border-radius: 20px; box-shadow: none; }
+.admin-button, .auth-submit { border-radius: 999px; box-shadow: none; }
+.admin-field input, .admin-field select, .admin-field textarea { border-radius: 10px; min-height: 44px; }
+.table-wrap { overflow-x: auto; }
+:focus-visible { outline: 3px solid #d7b33f; outline-offset: 2px; }
+@media (max-width: 900px) {
+    .admin-layout { grid-template-columns: minmax(0, 1fr); }
+    .admin-sidebar { padding: 16px; }
+    .admin-sidebar .admin-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+}
+
+/* ===== Barevné akce v tabulkách ===== */
+.admin-body .action-link, .admin-body .action-button-text {
+    display: inline-flex; justify-content: center; align-items: center;
+    min-width: 104px; min-height: 36px; padding: 0 14px; margin: 2px 0;
+    border: 0; border-radius: 999px; font-weight: 700; letter-spacing: 0; cursor: pointer;
+}
+.admin-body .action-link[href*="edit="] { background: #1d5fbf; color: #fff; }
+.admin-body .action-link[target="_blank"] { background: #1f7a3c; color: #fff; }
+.admin-body .action-button-text[name^="toggle_"] { background: #f2c94c; color: #3d2e00; }
+.admin-body .action-button-text[name^="delete_"] { background: #b80f17; color: #fff; }
+.admin-body .action-link:hover, .admin-body .action-button-text:hover { filter: brightness(1.12); }

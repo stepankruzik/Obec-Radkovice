@@ -51,7 +51,7 @@ require_once('includes/public-header.php');
                     data-lightbox-src="<?php echo app_e($image['path']); ?>"
                     aria-label="Otevřít fotografii"
                 >
-                    <img src="<?php echo app_e($image['path']); ?>" alt="<?php echo app_e($image['title']); ?>">
+                    <img loading="lazy" decoding="async" src="<?php echo app_e($image['path']); ?>" alt="<?php echo app_e($image['title']); ?>">
                 </a>
             <?php endforeach; ?>
         </section>

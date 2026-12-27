@@ -22,107 +22,75 @@ $adminActionHref = 'admin-documents.php#editor';
 require_once('includes/admin-header.php');
 ?>
 
-            <section class="admin-stats">
-                <article class="admin-stat-card">
-                    <div class="admin-stat-header">
-                        <h2>Dokumenty celkem</h2>
-                        <span class="stat-link">Databáze</span>
-                    </div>
-                    <div class="admin-stat-number"><?php echo $documentsCount; ?> <small>záznamů</small></div>
-                    <div class="stat-progress"><span style="width: <?php echo min(100, $documentsCount * 6); ?>%;"></span></div>
-                </article>
+<style>
+    .dash { --card: #fff; --ink: #132017; --soft: #55645a; --edge: #d8e2da; display: grid; gap: 24px; color: var(--ink); }
+    html[data-theme="dark"] .dash { --card: #17241b; --ink: #eef5ee; --soft: #aebdb2; --edge: #2f4235; }
+    .dash h2 { margin: 0; font-size: 1.35rem; }
+    .dash-box { background: var(--card); border: 1px solid var(--edge); border-radius: 20px; padding: 22px; min-width: 0; }
+    .dash-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .dash-quick a { padding: 18px 20px; border-radius: 16px; background: #12361f; color: #fff; font-weight: 700; }
+    .dash-quick a:first-child { background: #8f0d14; }
+    .dash-quick a:hover { filter: brightness(1.15); }
+    .dash-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .dash-stats b { display: block; font-size: 2.6rem; line-height: 1.1; }
+    .dash-stats span { color: var(--soft); }
+    .dash-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 24px; align-items: start; }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .dash a.dash-link { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .dash-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--edge); }
+    .dash-row > div { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+    .dash-row small { display: block; color: var(--soft); }
+    .dash-tag { padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #dff1e3; color: #14532d; }
+    .dash-tag.draft { background: #fbefc4; color: #6b4e00; }
+    .dash-side { display: grid; gap: 24px; }
+    .dash-cover { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-top: 12px; }
+    @media (max-width: 1100px) { .dash-grid { grid-template-columns: 1fr; } }
+</style>
 
-                <article class="admin-stat-card">
-                    <div class="admin-stat-header">
-                        <h2>Zveřejněné dokumenty</h2>
-                        <span class="stat-trend positive"><?php echo $visibleDocuments; ?> viditelných</span>
-                    </div>
-                    <div class="admin-stat-number"><?php echo $publishedDocuments; ?> <small>publikováno</small></div>
-                    <div class="admin-stat-note"><?php echo $documentsCount > 0 ? (int) round(($publishedDocuments / $documentsCount) * 100) : 0; ?> % všech dokumentů</div>
-                </article>
+<div class="dash">
+    <nav class="dash-quick" aria-label="Rychlé akce">
+        <a href="admin-documents.php#editor">+ Nový dokument</a>
+        <a href="admin-gallery.php">Spravovat fotogalerii</a>
+        <a href="admin-carousel.php">Upravit úvodní fotky</a>
+        <a href="./" target="_blank" rel="noreferrer">Zobrazit web</a>
+    </nav>
 
-                <article class="admin-stat-card">
-                    <div class="admin-stat-header">
-                        <h2>Koncepty</h2>
-                        <span class="stat-trend negative"><?php echo $draftDocuments; ?> čeká</span>
-                    </div>
-                    <div class="admin-stat-number"><?php echo $draftDocuments; ?> <small>konceptů</small></div>
-                    <div class="admin-stat-note">Rozpracované nebo neveřejné dokumenty</div>
-                </article>
+    <section class="dash-stats">
+        <div class="dash-box"><b><?php echo $documentsCount; ?></b><span>dokumentů, z toho <?php echo $visibleDocuments; ?> viditelných</span></div>
+        <div class="dash-box"><b><?php echo $draftDocuments; ?></b><span>konceptů k dokončení</span></div>
+        <div class="dash-box"><b><?php echo $photoCount; ?></b><span>fotografií v albech (<?php echo $galleryCount; ?>)</span></div>
+        <div class="dash-box"><b><?php echo $usersCount; ?></b><span>uživatelů s přístupem</span></div>
+    </section>
 
-                <article class="admin-stat-card">
-                    <div class="admin-stat-header">
-                        <h2>Fotogalerie</h2>
-                        <span class="stat-link"><?php echo $galleryCount; ?> alb</span>
+    <div class="dash-grid">
+        <section class="dash-box">
+            <div class="dash-head"><h2>Poslední dokumenty</h2><a class="dash-link" href="admin-documents.php">Zobrazit vše</a></div>
+            <?php if (!$latestDocuments): ?><p>Zatím tu nejsou žádné dokumenty.</p><?php endif; ?>
+            <?php foreach ($latestDocuments as $document): $published = $document['status'] === 'published'; ?>
+                <article class="dash-row">
+                    <div>
+                        <strong><?php echo app_e($document['title']); ?></strong>
+                        <small><?php echo app_e($document['category']); ?>, <?php echo app_e(date('j. n. Y', strtotime($document['published_at'] ?: $document['created_at']))); ?></small>
                     </div>
-                    <div class="admin-stat-number"><?php echo $photoCount; ?> <small>fotografií</small></div>
-                    <div class="admin-stat-note"><?php echo $usersCount; ?> uživatelů má přístup do administrace</div>
+                    <span class="dash-tag <?php echo $published ? '' : 'draft'; ?>"><?php echo $published ? 'Zveřejněno' : 'Koncept'; ?></span>
+                    <a class="dash-link" href="admin-documents.php?edit=<?php echo (int) $document['id']; ?>">Upravit</a>
+                    <a class="dash-link" href="document-open.php?id=<?php echo (int) $document['id']; ?>" target="_blank" rel="noreferrer">Otevřít</a>
                 </article>
+            <?php endforeach; ?>
+        </section>
+
+        <aside class="dash-side">
+            <section class="dash-box">
+                <h2>Poslední alba</h2>
+                <?php foreach ($latestAlbums as $album): $albumCount = app_album_display_count($album); ?>
+                    <div class="dash-row"><div><strong><?php echo app_e($album['title']); ?></strong><small><?php echo $albumCount . ' ' . app_photo_count_label($albumCount); ?></small></div></div>
+                <?php endforeach; ?>
+                <?php if ($latestAlbum && !empty($latestAlbum['cover_image'])): ?>
+                    <img class="dash-cover" src="<?php echo app_e($latestAlbum['cover_image']); ?>" alt="<?php echo app_e($latestAlbum['title']); ?>">
+                <?php endif; ?>
             </section>
-
-            <section class="admin-content-grid">
-                <section class="admin-panel admin-documents">
-                    <div class="admin-panel-head">
-                        <h2>Poslední dokumenty</h2>
-                        <a href="admin-documents.php">Zobrazit vše</a>
-                    </div>
-
-                    <div class="admin-table">
-                        <div class="admin-table-head">
-                            <span>Název dokumentu</span>
-                            <span>Kategorie</span>
-                            <span>Datum</span>
-                            <span>Akce</span>
-                        </div>
-
-                        <?php foreach ($latestDocuments as $document): ?>
-                            <article class="admin-table-row">
-                                <div class="admin-doc-title">
-                                    <?php if (!empty($document['preview_image'])): ?>
-                                        <img class="mini-doc-preview" src="<?php echo app_e($document['preview_image']); ?>" alt="<?php echo app_e($document['title']); ?>">
-                                    <?php else: ?>
-                                        <span class="mini-doc-icon"><?php echo app_e($document['file_type'] ?: 'DOC'); ?></span>
-                                    <?php endif; ?>
-                                    <div class="admin-doc-copy">
-                                        <strong><?php echo app_e($document['title']); ?></strong>
-                                        <span><?php echo app_e($document['status'] === 'published' ? 'Zveřejněno' : 'Koncept'); ?></span>
-                                    </div>
-                                </div>
-                                <span class="pill pill-blue"><?php echo app_e($document['category']); ?></span>
-                                <span><?php echo app_e(date('d. m. Y', strtotime($document['published_at'] ?: $document['created_at']))); ?></span>
-                                <div class="row-actions row-actions-forms">
-                                    <a class="action-link" href="admin-documents.php?edit=<?php echo (int) $document['id']; ?>" aria-label="Upravit">Upravit</a>
-                                    <a class="action-link" href="document-open.php?id=<?php echo (int) $document['id']; ?>" target="_blank" rel="noreferrer" aria-label="Otevřít dokument">Otevřít</a>
-                                </div>
-                            </article>
-                        <?php endforeach; ?>
-                    </div>
-                </section>
-
-                <aside class="admin-side-stack">
-                    <section class="admin-panel">
-                        <h2>Poslední alba</h2>
-                        <div class="admin-mini-list">
-                            <?php foreach ($latestAlbums as $album): ?>
-                                <?php $albumCount = app_album_display_count($album); ?>
-                                <div>
-                                    <strong><?php echo app_e($album['title']); ?></strong>
-                                    <span><?php echo $albumCount . ' ' . app_photo_count_label($albumCount); ?></span>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </section>
-
-                    <section class="admin-panel">
-                        <h2>Poslední přidané foto</h2>
-                        <?php if ($latestAlbum): ?>
-                            <div class="admin-photo-card">
-                                <img src="<?php echo app_e($latestAlbum['cover_image']); ?>" alt="<?php echo app_e($latestAlbum['title']); ?>">
-                                <span><?php echo app_e($latestAlbum['title']); ?></span>
-                            </div>
-                        <?php endif; ?>
-                    </section>
-                </aside>
-            </section>
+        </aside>
+    </div>
+</div>
 
 <?php require_once('includes/admin-footer.php'); ?>

@@ -148,7 +148,7 @@ require_once('includes/public-header.php');
                         <div class="gallery-grid">
                             <?php foreach ($galleryAlbums as $album): ?>
                                 <article class="gallery-tile">
-                                    <img src="<?php echo app_e($album['cover_image']); ?>" alt="<?php echo app_e($album['title']); ?>">
+                                    <img loading="lazy" decoding="async" src="<?php echo app_e($album['cover_image']); ?>" alt="<?php echo app_e($album['title']); ?>">
                                     <div class="gallery-caption">
                                         <strong><?php echo app_e($album['title']); ?></strong><br>
                                         <?php echo app_e($album['description']); ?>

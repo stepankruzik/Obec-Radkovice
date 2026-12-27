@@ -3,6 +3,7 @@
     var menu = document.querySelector('[data-mobile-menu]');
     var closeButton = document.querySelector('[data-mobile-menu-close]');
     var lightbox = document.querySelector('[data-lightbox]');
+    var houseModal = document.querySelector('[data-house-modal]');
 
     function setMenuState(isOpen) {
         if (!menuButton || !menu) {
@@ -191,6 +192,106 @@
         restartTimer();
     }
 
+    if (houseModal) {
+        var houseCards = Array.prototype.slice.call(document.querySelectorAll('[data-house-card]'));
+        var houseImage = houseModal.querySelector('[data-house-image]');
+        var housePeriod = houseModal.querySelector('[data-house-period]');
+        var houseTitle = houseModal.querySelector('[data-house-title]');
+        var houseSummary = houseModal.querySelector('[data-house-summary]');
+        var houseDetails = houseModal.querySelector('[data-house-details]');
+        var housePrev = houseModal.querySelector('[data-house-prev]');
+        var houseNext = houseModal.querySelector('[data-house-next]');
+        var houseCloses = houseModal.querySelectorAll('[data-house-close]');
+        var currentHouseIndex = 0;
+
+        function renderHouse(index) {
+            var card = houseCards[index];
+            var details = [];
+
+            if (!card) {
+                return;
+            }
+
+            currentHouseIndex = index;
+
+            try {
+                details = JSON.parse(card.getAttribute('data-house-details') || '[]');
+            } catch (error) {
+                details = [];
+            }
+
+            if (houseImage) {
+                houseImage.style.backgroundImage = 'url("' + (card.getAttribute('data-house-image') || '') + '")';
+            }
+
+            if (housePeriod) {
+                housePeriod.textContent = card.getAttribute('data-house-period') || '';
+            }
+
+            if (houseTitle) {
+                houseTitle.textContent = card.getAttribute('data-house-title') || '';
+            }
+
+            if (houseSummary) {
+                houseSummary.textContent = card.getAttribute('data-house-summary') || '';
+            }
+
+            if (houseDetails) {
+                houseDetails.innerHTML = '';
+                details.forEach(function (detail) {
+                    var item = document.createElement('div');
+                    item.className = 'history-modal-detail';
+                    item.textContent = detail;
+                    houseDetails.appendChild(item);
+                });
+            }
+        }
+
+        function openHouseModal(index) {
+            renderHouse(index);
+            houseModal.classList.add('is-open');
+            houseModal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('lightbox-open');
+        }
+
+        function closeHouseModal() {
+            houseModal.classList.remove('is-open');
+            houseModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('lightbox-open');
+        }
+
+        function stepHouse(step) {
+            if (!houseCards.length) {
+                return;
+            }
+
+            currentHouseIndex = (currentHouseIndex + step + houseCards.length) % houseCards.length;
+            renderHouse(currentHouseIndex);
+        }
+
+        houseCards.forEach(function (card, index) {
+            card.addEventListener('click', function () {
+                openHouseModal(index);
+            });
+        });
+
+        if (housePrev) {
+            housePrev.addEventListener('click', function () {
+                stepHouse(-1);
+            });
+        }
+
+        if (houseNext) {
+            houseNext.addEventListener('click', function () {
+                stepHouse(1);
+            });
+        }
+
+        houseCloses.forEach(function (button) {
+            button.addEventListener('click', closeHouseModal);
+        });
+    }
+
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
             setMenuState(false);
@@ -199,9 +300,30 @@
                 lightbox.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('lightbox-open');
             }
+            if (houseModal && houseModal.classList.contains('is-open')) {
+                houseModal.classList.remove('is-open');
+                houseModal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('lightbox-open');
+            }
         }
 
         if (!lightbox || !lightbox.classList.contains('is-open')) {
+            if (houseModal && houseModal.classList.contains('is-open')) {
+                if (event.key === 'ArrowLeft') {
+                    var housePrevControl = houseModal.querySelector('[data-house-prev]');
+                    if (housePrevControl) {
+                        housePrevControl.click();
+                    }
+                }
+
+                if (event.key === 'ArrowRight') {
+                    var houseNextControl = houseModal.querySelector('[data-house-next]');
+                    if (houseNextControl) {
+                        houseNextControl.click();
+                    }
+                }
+            }
+
             return;
         }
 

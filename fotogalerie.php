@@ -20,7 +20,7 @@ require_once('includes/public-header.php');
             <?php foreach ($albums as $index => $album): ?>
                 <?php $photoCount = app_album_display_count($album); ?>
                 <a class="gallery-tile gallery-link <?php echo $index === 0 ? 'gallery-tile-large' : ''; ?>" href="album.php?id=<?php echo (int) $album['id']; ?>">
-                    <img src="<?php echo app_e($album['cover_image']); ?>" alt="<?php echo app_e($album['title']); ?>">
+                    <img loading="lazy" decoding="async" src="<?php echo app_e($album['cover_image']); ?>" alt="<?php echo app_e($album['title']); ?>">
                     <div class="gallery-caption">
                         <strong><?php echo app_e($album['title']); ?></strong><br>
                         <?php echo app_e($album['description']); ?><br>

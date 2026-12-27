@@ -25,7 +25,8 @@ $adminFlash = app_get_flash();
         })();
     </script>
     <link rel="icon" type="image/png" href="img/znak.png">
-    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/admin.css?v=2">
 </head>
 <body class="admin-body">
     <div class="admin-layout">

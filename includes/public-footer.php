@@ -1,4 +1,4 @@
-    <footer class="footer">
+    <footer class="footer ft">
         <div class="shell">
             <div class="footer-grid">
                 <div class="footer-brand">

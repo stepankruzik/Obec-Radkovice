@@ -2,6 +2,7 @@
 $pageTitle = 'Historie obce | Radkovice u Budče';
 $activePage = 'historie';
 $bodyClass = 'subpage-body';
+
 require_once('includes/public-header.php');
 ?>
 
@@ -9,83 +10,99 @@ require_once('includes/public-header.php');
         <section class="shell page-hero">
             <p class="page-kicker">Tradice a paměť místa</p>
             <h1>Historie obce</h1>
-            <p class="page-lead">Přehled nejdůležitějších milníků, památek a proměn Radkovic u Budče od počátku 14. století až po současnost.</p>
+            <p class="page-lead">Radkovice u Budče mají dlouhou a dobře doloženou minulost. Podoba dnešní obce vyrostla z krajiny při Želetavce, z práce místních hospodářů, z obecní kroniky i z paměti rodů, které tu po generace žily.</p>
         </section>
 
         <section class="shell history-layout">
-            <article class="news-card news-card-featured history-intro-card">
+            <article class="news-card history-intro-card history-intro-card-accent">
                 <div class="news-badge">O obci</div>
-                <h2>Radkovice u Budče v krajině Vysočiny</h2>
-                <p>Radkovice u Budče jsou menší malebná obec ležící v Kraji Vysočina, v okrese Třebíč, historicky na jihozápadní Moravě. Nachází se přibližně 14 kilometrů východně od Dačic a rozkládají se v údolní kotlině na levém břehu řeky Želetavky a Radkovického potoka v nadmořské výšce kolem 500 metrů.</p>
-                <span>Stabilní obec s bohatou tradicí a komunitním životem</span>
+                <h2>Radkovice u Budče v krajině jihozápadní Moravy</h2>
+                <p>Obec leží v nadmořské výšce kolem 530 metrů na pomezí Kraje Vysočina a jihozápadní Moravy, přibližně 14 kilometrů od Dačic. Rozkládá se v údolní kotlině při řece Želetavce a menším potoce přitékajícím od Štěpkova.</p>
+                <span>Krajina, voda a zemědělství po staletí určovaly rytmus života celé obce.</span>
             </article>
 
             <article class="contact-detail-card history-text-card">
-                <h2>Nejstarší dějiny a majitelé</h2>
-                <p>První písemná zmínka o Radkovicích u Budče bývá ve většině historických a geografických pramenů uváděna k roku 1310. Některé lokální zdroje zmiňují také rok 1360 v souvislosti s vazbou k Budkovu. Samotné založení vsi spadá do počátku 14. století.</p>
-                <p>V nejstarších obdobích byla historie obce úzce spojena s významným rodem pánů z Lichtenburka a později s rodem ze Stonařova. Vývoj sídla byl dlouhodobě ovlivněn zemědělským charakterem okolní krajiny i vazbami na okolní panství.</p>
+                <h2>Původ názvu a staré místní názvy</h2>
+                <p>Název Radkovice vznikl pravděpodobně z osobního jména Radek a původně označoval ves lidí Radkových. V historických pramenech se objevují i starší podoby jako Radcowicz, Rakcowicze, Radkowitz nebo Ratkowitz.</p>
+                <p>Po začlenění do okresu Třebíč v roce 1960 se používalo rozlišení <strong>Radkovice u Budče</strong>, aby se obec odlišila od Radkovic u Hrotovic. V roce 1980 se název dočasně vrátil ke kratší podobě Radkovice.</p>
             </article>
         </section>
 
         <section class="shell history-section">
             <div class="section-header history-section-header">
-                <h2 class="section-title">Moderní vývoj obce</h2>
+                <h2 class="section-title">Hlavní historická osa</h2>
             </div>
 
             <div class="history-timeline">
                 <article class="history-event">
-                    <div class="history-year">1931</div>
+                    <div class="history-year">1310</div>
                     <div>
-                        <h3>Elektrifikace obce</h3>
-                        <p>Radkovice byly připojeny k elektrické síti západomoravských elektráren ZME Brno, což znamenalo zásadní modernizační krok pro místní domácnosti i hospodářství.</p>
+                        <h3>První písemná zmínka</h3>
+                        <p>První známá zpráva o vsi pochází z roku 1310. Radkovice se v této době objevují ve spojení s okolními vsedmi a s držením rodu z Lichtenburka.</p>
                     </div>
                 </article>
 
                 <article class="history-event">
-                    <div class="history-year">1950</div>
+                    <div class="history-year">14. a 15. století</div>
                     <div>
-                        <h3>Rozhlas a telefon</h3>
-                        <p>V obci byl zaveden místní rozhlas a zároveň sem byl premiérově zapojen telefon, což výrazně zlepšilo komunikaci obyvatel se světem.</p>
+                        <h3>Proměny vrchnostenské držby</h3>
+                        <p>Obec postupně přecházela mezi několika šlechtickými rody, mimo jiné mezi pány z Budkova, ze Slatiny, z Kravař, ze Stonařova a z Krušovic. Dějiny vsi byly úzce svázány s Budčí, Budkovem a Knínicemi.</p>
                     </div>
                 </article>
 
                 <article class="history-event">
-                    <div class="history-year">1955</div>
+                    <div class="history-year">1624</div>
                     <div>
-                        <h3>Založení SDH</h3>
-                        <p>Sbor dobrovolných hasičů vznikl 31. července 1955 a dodnes patří k hlavním pilířům společenského života v obci.</p>
+                        <h3>Majetek jezuitů</h3>
+                        <p>Po konfiskacích přešly Radkovice do rukou jezuitské koleje v Jihlavě a později do správy koleje v Telči. Tento stav trval až do zrušení jezuitského řádu roku 1773.</p>
                     </div>
                 </article>
 
                 <article class="history-event">
-                    <div class="history-year">1957</div>
+                    <div class="history-year">1648-1671</div>
                     <div>
-                        <h3>Vznik JZD</h3>
-                        <p>Místní obyvatelé se historicky živili především zemědělstvím. V roce 1957 zde vzniklo jednotné zemědělské družstvo, které bylo později sloučeno s dalšími družstvy v regionu.</p>
+                        <h3>Následky třicetileté války</h3>
+                        <p>Podle lánového rejstříku měla obec před válkou 33 usedlostí. Po válečných škodách zůstala téměř polovina hospodářství pustá a jejich obnova trvala ještě řadu dalších let.</p>
                     </div>
                 </article>
 
                 <article class="history-event">
-                    <div class="history-year">Po roce 1945</div>
+                    <div class="history-year">1789</div>
                     <div>
-                        <h3>Budování obce svépomocí</h3>
-                        <p>V poválečném období byla v obci svépomocí postavena řada důležitých staveb, mimo jiné kulturní dům, nová hasičská zbrojnice, prodejna, vodovod, kanalizace i požární nádrž po regulaci potoka.</p>
+                        <h3>Statek kupuje Josef Wallis</h3>
+                        <p>Po dražbě se knínický a budečský statek dostal do rukou Josefa Wallise. Radkovice zůstaly součástí knínického statku až do poloviny 19. století.</p>
                     </div>
                 </article>
 
                 <article class="history-event">
-                    <div class="history-year">1990</div>
+                    <div class="history-year">1803-1815</div>
                     <div>
-                        <h3>Obnovená samostatnost</h3>
-                        <p>Od roku 1990 jsou Radkovice u Budče opět plně samostatnou obcí. Dnes spadají pod administrativu Moravských Budějovic.</p>
+                        <h3>Napoleonské války</h3>
+                        <p>Obec byla zatížena povozy, zásobováním i ubytováním vojska. Kronika popisuje dodávky obilí, ovsa, povozů i koní a také přímé škody, které místním obyvatelům způsobily průchody armád.</p>
                     </div>
                 </article>
 
                 <article class="history-event">
-                    <div class="history-year">2024</div>
+                    <div class="history-year">1849</div>
                     <div>
-                        <h3>Nový znak a vlajka</h3>
-                        <p>Obci byl oficiálně udělen nový obecní znak a vlajka, které nahradily dřívější neoficiální symboliku a posílily její moderní identitu.</p>
+                        <h3>Konec vrchnostenské správy</h3>
+                        <p>Po zrušení patrimoniální správy se Radkovice staly samostatnou obcí v novém správním uspořádání. Následně spadaly pod Dačice a později pod další proměňující se správní celky.</p>
+                    </div>
+                </article>
+
+                <article class="history-event">
+                    <div class="history-year">1960</div>
+                    <div>
+                        <h3>Přesun do okresu Třebíč</h3>
+                        <p>V rámci územní reorganizace byla obec začleněna pod okres Třebíč. Právě tehdy se začalo užívat označení Radkovice u Budče, které obec lépe odlišovalo od jiných Radkovic.</p>
+                    </div>
+                </article>
+
+                <article class="history-event">
+                    <div class="history-year">2022</div>
+                    <div>
+                        <h3>Nejstarší osídlení potvrzeno nálezem</h3>
+                        <p>Archeologické nálezy kamenné industrie z trati Panské doložily osídlení místa už v období pozdního paleolitu nebo mezolitu. Historie lokality je tedy mnohem starší než první písemné zprávy.</p>
                     </div>
                 </article>
             </div>
@@ -93,42 +110,55 @@ require_once('includes/public-header.php');
 
         <section class="shell history-layout">
             <article class="contact-detail-card history-text-card">
-                <h2>Historické památky v obci</h2>
-                <p><strong>Barokní kaplička na návsi</strong> z roku 1731 je výraznou dominantou obce. Od roku 1958 je chráněna jako kulturní památka a v jejím okolí stojí také historický kamenný kříž.</p>
-                <p><strong>Socha svatého Jana Nepomuckého</strong> pochází z roku 1712 a nachází se u silnice směrem na sousední Budeč.</p>
-                <p><strong>Pomník padlým</strong> připomíná místní oběti první světové války a tvoří důležitou součást paměti obce.</p>
+                <h2>Vývoj obce a každodenní život</h2>
+                <p>Radkovice byly po staletí zemědělskou obcí. Tereziánský katastr zachycuje rozsáhlou ornou půdu, louky, pustiny i lesy a dokládá robotní povinnosti místních sedláků a podsedků. Vedle hospodaření měl pro obec význam také mlýn, rybníky a drobná řemesla.</p>
+                <p>V kronikách se dochovalo velké množství místních názvů tratí, připomínek okolní krajiny i změn v životě obce. Právě tyto detaily vytvářejí jedinečný obraz života v Radkovicích napříč staletími.</p>
             </article>
 
             <article class="contact-detail-card history-text-card">
-                <h2>Současnost a zajímavosti</h2>
-                <p>V obci dnes stabilně žije kolem 150 obyvatel. Kromě tradičního zemědělství se místní věnují také dalším řemeslným a výrobním činnostem, například výrobě betonového zboží.</p>
-                <p>Radkovice u Budče jsou známé i aktivním kulturním životem. Konají se zde komunitní akce, letní kino nebo festival Country stodola, které navazují na dlouhou tradici místního spolkového a sousedského života.</p>
+                <h2>Škola a vzdělávání</h2>
+                <p>Samostatná škola v Radkovicích dlouho neexistovala a děti docházely do Budče. Tamní škola má doloženou tradici už od 17. století a navštěvovaly ji celé generace radkovických dětí.</p>
+                <p>Ve 20. století se budečská škola dále rozvíjela, měnila počet tříd i vedení a po druhé světové válce fungovala jako důležité vzdělávací centrum pro širší okolí.</p>
+            </article>
+        </section>
+
+        <section class="shell history-layout">
+            <article class="contact-detail-card history-text-card">
+                <h2>Památky a historická stopa</h2>
+                <p>Výraznou dominantou obce je barokní kaplička na návsi z roku 1731, kterou doplňuje historický kamenný kříž. K cenným památkám patří také socha svatého Jana Nepomuckého při silnici směrem na Budeč a pomník padlým.</p>
+                <p>Historický obraz Radkovic doplňují kronikářské zápisy, místní názvy a dlouhá paměť obce, která se dochovala v rodinách i ve veřejném prostoru návsi.</p>
+            </article>
+
+            <article class="contact-detail-card history-text-card">
+                <h2>Současnost navazující na minulost</h2>
+                <p>Moderní dějiny obce tvoří elektrifikace, zavedení telefonu a rozhlasu, vznik sboru dobrovolných hasičů, budování vodovodu, kanalizace, kulturního domu i dalších veřejných staveb.</p>
+                <p>Současné Radkovice u Budče navazují na dlouhou tradici místní sounáležitosti. Historie tu není jen součástí kronik, ale i živé paměti obyvatel a podoby celé návsi.</p>
             </article>
         </section>
 
         <section class="shell history-section">
             <div class="section-header history-section-header">
-                <h2 class="section-title">Místo pro historické fotografie</h2>
-                <a class="section-link" href="fotogalerie.php">Otevřít fotogalerii</a>
+                <h2 class="section-title">Historická stopa</h2>
+                <a class="section-link" href="fotogalerie">Otevřít fotogalerii</a>
             </div>
 
             <div class="history-photo-placeholders">
                 <article class="history-photo-slot">
-                    <div class="history-photo-frame">Sem přijde dobová fotografie návsi</div>
-                    <h3>Náves a kaplička</h3>
-                    <p>Místo pro archivní nebo současnou fotografii centra obce.</p>
+                    <div class="history-photo-frame">Místo pro dobovou fotografii návsi nebo kapličky</div>
+                    <h3>Náves a centrum obce</h3>
+                    <p>Prostor pro archivní snímek nebo srovnání historické a současné podoby obce.</p>
                 </article>
 
                 <article class="history-photo-slot">
-                    <div class="history-photo-frame">Sem přijde fotografie památky</div>
-                    <h3>Socha sv. Jana Nepomuckého</h3>
-                    <p>Místo pro detail kulturní památky nebo okolí směrem na Budeč.</p>
+                    <div class="history-photo-frame">Místo pro fotografii starého mlýna nebo usedlosti</div>
+                    <h3>Hospodářský život</h3>
+                    <p>Sem se hodí snímek mlýna, selského stavení nebo jiného významného hospodářského místa.</p>
                 </article>
 
                 <article class="history-photo-slot">
-                    <div class="history-photo-frame">Sem přijde fotka z obecní akce</div>
-                    <h3>Život obce dnes</h3>
-                    <p>Místo pro snímek z kulturní akce, hasičů nebo společenského setkání.</p>
+                    <div class="history-photo-frame">Kronika, mapy a místní paměť</div>
+                    <h3>Zpracování historie</h3>
+                    <p>Stránka shrnuje doložený vývoj obce, proměny krajiny i dlouhou stopu místních rodin v obecní paměti.</p>
                 </article>
             </div>
         </section>

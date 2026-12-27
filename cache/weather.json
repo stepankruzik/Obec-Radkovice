@@ -4,16 +4,16 @@
     "error": null,
     "current": {
         "label": "Dnes",
-        "description": "Zataženo",
-        "temp": 14,
-        "night_temp": 14,
+        "description": "Oblačno",
+        "temp": 4,
+        "night_temp": 1,
         "icon": "sun"
     },
     "tomorrow": {
         "label": "Zítra",
         "description": "Slabý déšť",
-        "temp": 13,
-        "night_temp": 12,
+        "temp": 5,
+        "night_temp": 0,
         "icon": "rain"
     }
 }

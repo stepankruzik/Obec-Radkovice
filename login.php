@@ -35,60 +35,64 @@ if (isset($_POST['login'])) {
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="icon" type="image/png" href="img/znak.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+    <style>
+        :root { --bg: #eef3ee; --card: #fff; --text: #132017; --muted: #55645a; --line: #cfdbd1; }
+        html[data-theme="dark"] { --bg: #0d1710; --card: #17241b; --text: #eef5ee; --muted: #aebdb2; --line: #33473a; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 1.05rem/1.5 "Source Sans 3", "Segoe UI", sans-serif; }
+        main { width: min(100%, 420px); background: var(--card); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(10, 40, 20, .16); }
+        header { padding: 32px; text-align: center; background: #12361f; color: #fff; border-bottom: 6px solid #d7b33f; }
+        header img { width: 64px; height: 64px; object-fit: contain; }
+        h1 { margin: 12px 0 0; font: 800 1.8rem/1.15 "Bricolage Grotesque", sans-serif; }
+        header p { margin: 4px 0 0; color: #cfe3d4; }
+        form { display: grid; gap: 8px; padding: 28px 32px 8px; }
+        label { font-weight: 700; margin-top: 8px; }
+        input { width: 100%; min-height: 48px; padding: 0 14px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 12px; }
+        .show { display: flex; align-items: center; gap: 8px; font-weight: 400; color: var(--muted); }
+        .show input { width: 18px; min-height: 18px; }
+        button { min-height: 50px; border: 0; border-radius: 999px; cursor: pointer; font: 700 1.05rem "Source Sans 3", sans-serif; }
+        .send { margin-top: 12px; background: #8f0d14; color: #fff; }
+        .alert { margin: 20px 32px 0; padding: 12px 14px; border-radius: 12px; background: #fde8e8; color: #8f0d14; font-weight: 600; }
+        details { padding: 8px 32px; color: var(--muted); }
+        summary { cursor: pointer; }
+        footer { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px 24px; }
+        a { color: inherit; font-weight: 700; }
+        footer button { min-height: 40px; padding: 0 14px; background: transparent; color: inherit; border: 1px solid var(--line); }
+        :focus-visible { outline: 3px solid #d7b33f; outline-offset: 2px; }
+    </style>
 </head>
-<body class="auth-body">
-    <main class="auth-layout">
-        <section class="auth-visual">
-            <div class="auth-overlay"></div>
-            <div class="auth-brand">
-                <span class="auth-kicker">Interní přístup</span>
-                <h1>Správa webu obce</h1>
-                <p>Vstup do administrace pro správu dokumentů, fotogalerie, uživatelů a hlavních prvků veřejného webu.</p>
-                <div class="auth-points">
-                    <div><strong>Obsah webu</strong><span>Správa zveřejňovaných dokumentů, alb a dalších informací.</span></div>
-                    <div><strong>Homepage</strong><span>Úprava hlavních fotografií a vybraných prvků úvodní stránky.</span></div>
-                    <div><strong>Interní část</strong><span>Přístup pouze pro oprávněné uživatele obce.</span></div>
-                </div>
-            </div>
-        </section>
+<body>
+    <main>
+        <header>
+            <img src="img/znak.png" alt="Znak obce">
+            <h1>Správa webu</h1>
+            <p>Obec Radkovice u Budče</p>
+        </header>
 
-        <section class="auth-panel">
-            <div class="auth-panel-inner">
-                <div class="auth-topline">
-                    <a class="auth-home" href="./">← Zpět na web</a>
-                    <button class="admin-theme-toggle" type="button" data-theme-toggle aria-label="Přepnout tmavý režim">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
+        <?php if ($errorMessage !== ''): ?>
+            <div class="alert" role="alert"><?php echo app_e($errorMessage); ?></div>
+        <?php endif; ?>
 
-                <div class="auth-card">
-                    <span class="auth-badge">Správa webu</span>
-                    <h2>Přihlášení do administrace</h2>
-                    <p>Přihlaste se svým účtem pro interní správu obsahu a nastavení webu obce.</p>
+        <form method="post" action="login">
+            <label for="username">Uživatelské jméno</label>
+            <input type="text" id="username" name="username" autocomplete="username" value="<?php echo app_e($_POST['username'] ?? ''); ?>" required>
+            <label for="password">Heslo</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <label class="show"><input type="checkbox" onchange="document.getElementById('password').type = this.checked ? 'text' : 'password'"> Zobrazit heslo</label>
+            <button class="send" type="submit" name="login">Přihlásit se</button>
+        </form>
 
-                    <?php if ($errorMessage !== ''): ?>
-                        <div class="auth-alert"><?php echo app_e($errorMessage); ?></div>
-                    <?php endif; ?>
+        <details>
+            <summary>Zapomněli jste heslo?</summary>
+            <p>Obraťte se na správce webu, který vám nastaví nové.</p>
+        </details>
 
-                    <form method="post" action="login" class="auth-form">
-                        <label class="admin-field">
-                            <span>Uživatelské jméno</span>
-                            <input type="text" id="username" name="username" value="<?php echo app_e($_POST['username'] ?? ''); ?>" required>
-                        </label>
-
-                        <label class="admin-field">
-                            <span>Heslo</span>
-                            <input type="password" id="password" name="password" required>
-                        </label>
-
-                        <button class="auth-submit" type="submit" name="login">Přihlásit se</button>
-                    </form>
-                </div>
-            </div>
-        </section>
+        <footer>
+            <a href="./">← Zpět na web</a>
+            <button type="button" data-theme-toggle aria-label="Přepnout tmavý režim">◐</button>
+        </footer>
     </main>
     <script src="assets/js/theme.js" defer></script>
 </body>
